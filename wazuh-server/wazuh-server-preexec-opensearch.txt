@@ -1,0 +1,16 @@
+ВЫРЕЗАТЬ ПЛАГИН Performance Analyzer из-за проблем с CLOUD VM
+sudo systemctl stop opensearch
+sudo /usr/share/opensearch/bin/opensearch-plugin remove opensearch-performance-analyzer
+ls /usr/share/opensearch/plugins
+sudo systemctl daemon-reexec
+sudo systemctl start opensearch
+
+МЕНА systemd файла для OPENSEARCH для корректного запуска сервиса
+sudo vim /usr/lib/systemd/system/opensearch.service
+
+Комментировать следующи строки:
+ExecStartPre=/bin/mkdir -p /dev/shm/performanceanalyzer
+ExecStartPre=/bin/chown opensearch:opensearch /dev/shm/performanceanalyzer
+
+sudo systemctl daemon-reexec
+sudo systemctl start opensearch
