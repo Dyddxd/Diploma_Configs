@@ -86,8 +86,8 @@ This repository contains the infrastructure configuration, deployment scripts, a
 │   ├── process-time-filter-test.sh       # Time-based filtering test
 │   └── process-user-color-test.sh        # User color coding test
 │
-├── GENERAL_INFRASTRUCTURE.md             # Infrastructure documentation (RU)
-├── Darya-plugin-arc.md                   # Plugin architecture notes
+├── GENERAL_INFRASTRUCTURE_RUS.md             # Infrastructure documentation (RU)
+├── GENERAL_INFRASTRUCTURE_ENG.md             # Infrastructure documentation (EN)
 └── plugin-frontend.png                   # Plugin UI screenshot
 ```
 
