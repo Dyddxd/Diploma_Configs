@@ -1,0 +1,15 @@
+# Отслеживание запуска процессов
+-a always,exit -F arch=b64 -S execve -k process_start
+-a always,exit -F arch=b32 -S execve -k process_start
+
+# Отслеживание завершения процессов
+-w /proc -p rwxa -k process_activity
+
+# tmp execution
+-w /tmp -p x -k tmp_exec
+
+# shadow access
+-w /etc/shadow -p r -k shadow_access
+
+# sudo usage
+-w /var/log/auth.log -p wa -k sudo_usage
